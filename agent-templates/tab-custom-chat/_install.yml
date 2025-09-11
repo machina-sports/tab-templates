@@ -1,0 +1,30 @@
+setup:
+  title: "TAB Custom Chat"
+  description: AI-powered chat completion.
+  category:
+    - special-templates
+  estimatedTime: 15 minutes
+  features:
+    - AI Agent to generate chat completions.
+  integrations:
+    - machina-ai
+  status: available
+  value: agent-templates/tab-custom-chat
+  version: 1.0.0
+
+datasets:
+  
+  - type: "prompts"
+    path: "prompts/analyzer.yml"
+  
+  - type: "prompts"
+    path: "prompts/event-selector.yml"
+
+  - type: "prompts"
+    path: "prompts/main-prompt.yml"
+
+  - type: "workflow"
+    path: "workflows/custom-chat.yml"
+
+  - type: "workflow"
+    path: "_playground.yml"
