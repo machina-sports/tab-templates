@@ -1,0 +1,5 @@
+connector:
+  name: "tab-custom-api"
+  description: "TAB Custom API - Access fixtures, competitions, odds and live scoreboards"
+  filename: "api-schema.json"
+  filetype: "restapi" 

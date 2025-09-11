@@ -1,0 +1,33 @@
+workflow:
+  name: tab-custom-api-test"
+  title: "TAB Custom API Test"
+  description: "Workflow to synchronize a season schedules from Bwin API to Machina."
+  context-variables:
+    debugger:
+      enabled: true
+    tab-custom-api:
+      TAB-AccessId: "$MACHINA_CONTEXT_VARIABLE_TAB_ACCESS_ID"
+      TAB-AccessIdToken: "$MACHINA_CONTEXT_VARIABLE_TAB_ACCESS_ID_TOKEN"
+  inputs:
+    test: "$.get('test')"
+  outputs:
+    test: "$.get('test')"
+    workflow-status: "$.get('workflow-status', 'skipped')"
+  tasks:
+
+    # 1 execute-test
+    - type: "connector"
+      name: "execute-test"
+      description: "Execute a test"
+      condition: "$.get('test') is not None"
+      connector:
+        name: "tab-custom-api"
+        command: "get-custom-endpoint"
+        command_attribute:
+          sportId: "$.get('sportId')"
+          test: "$.get('test')"
+      inputs:
+        test: "$.get('test')" 
+      outputs:
+        workflow-data: "$"
+        workflow-status: "'executed'"

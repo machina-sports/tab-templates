@@ -1,0 +1,221 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "TAB Custom API",
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "https://api.tab.com.au"
+    }
+  ],
+  "paths": {
+    "/custom-endpoint": {
+      "get": {
+        "tags": [
+          "SportsApi"
+        ],
+        "summary": "The endpoint `custom-endpoint` allows you to retrieve active fixtures in one sport from one country. Active fixtures are all fixtures in a state before and up to 2 hours after their cut-off date. Mandatory input parameters are the Sport ID and the Country. The fixtures are returned together with their markets, options, and prices. The refresh interval for this endpoint is 2 seconds.",
+        "operationId": "GetCustomEndpoint",
+        "parameters": [
+          {
+            "name": "test",
+            "in": "path",
+            "description": "The unique ID of the sport. Mandatory.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": "test"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomEndpointResultEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CustomEndpoint": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "test": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CustomEndpointResultEnvelope": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomEndpoint"
+            },
+            "nullable": true
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "links": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "type": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CompoundIdentifier": {
+        "type": "object",
+        "properties": {
+          "full": {
+            "type": "string",
+            "nullable": true
+          },
+          "entityId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Fixture": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/CompoundIdentifier"
+          },
+          "name": {
+            "$ref": "#/components/schemas/SignedTranslation"
+          },
+          "version": {
+            "$ref": "#/components/schemas/TradingVersion"
+          },
+          "startDateUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "cutOffDateUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "isInPlay": {
+            "type": "boolean"
+          },
+          "isDisplayed": {
+            "type": "boolean"
+          },
+          "isOpenForBetting": {
+            "type": "boolean"
+          },
+          "isPlannedInPlay": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "fixtureGroupId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "competition": {
+            "$ref": "#/components/schemas/Tag"
+          },
+          "region": {
+            "$ref": "#/components/schemas/Tag"
+          },
+          "stage": {
+            "$ref": "#/components/schemas/Tag"
+          },
+          "group": {
+            "$ref": "#/components/schemas/Tag"
+          },
+          "participantType": {
+            "type": "string",
+            "nullable": true
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Participant"
+            },
+            "nullable": true
+          },
+          "rule4Expected": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "rule4Applicable": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "bestOddsGuarantee": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "distance": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ResponseType": {
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "TAB-AccessId": {
+        "type": "apiKey",
+        "description": "AccessId",
+        "name": "TAB-AccessId",
+        "in": "header"
+      },
+      "TAB-AccessIdToken": {
+        "type": "apiKey",
+        "description": "Token",
+        "name": "TAB-AccessIdToken",
+        "in": "header"
+      }
+    }
+  },
+  "security": [
+    {
+      "TAB-AccessId": [],
+      "TAB-AccessIdToken": []
+    }
+  ]
+}

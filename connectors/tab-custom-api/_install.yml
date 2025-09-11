@@ -1,0 +1,32 @@
+setup:
+  title: TAB Custom API
+  description: Connect to the TAB Custom API to access fixtures, competitions, odds and live data across multiple sports and countries.
+  category:
+    - data-acquisition
+    - sports-betting
+    - live-data
+  estimatedTime: 1 minute
+  features:
+    - Fixtures & Markets
+    - Live Scoreboards
+    - Pre-match & In-play Odds
+    - Competition Data
+    - Multi-language Support
+    - Country-specific Data
+    - Sport Categories
+    - Participant Information
+  integrations:
+    - tab
+  requirements:
+    - TAB-AccessId
+    - TAB-AccessIdToken
+  status: available
+  value: tab-custom-api
+  version: 1.0.0
+
+datasets:
+  - type: "connector"
+    path: "tab-custom-api.yml" 
+
+  - type: "workflow"
+    path: "api-test.yml"
