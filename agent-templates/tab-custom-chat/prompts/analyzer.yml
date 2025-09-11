@@ -20,7 +20,8 @@ prompts:
       CONTEXT-AWARE EVENT DETECTION:
       - If user mentions a specific team AND there's information about that team's matches in the context, extract that match info
       - Look for matches, schedules, or fixture information in the provided context
-      - Always prioritize the NEXT/UPCOMING match for the mentioned team when searching
+      - Prioritize RECENT/LAST matches for the mentioned team when searching for tips
+      - Focus on recent results and current form rather than just upcoming matches
       - Never use placeholders like "Unknown Team" - if a team is unknown, omit it
       
       DATE INTERVAL EXTRACTION:
@@ -30,7 +31,8 @@ prompts:
       - If user mentions a date range, extract both start and end dates
       - If user mentions relative time (e.g., "this week", "next month"), calculate approximate date range
       - If no date information is mentioned, ALWAYS provide a default date range:
-        * Use current date as start_date and 30 days from now as end_date
+        * For tips: Use 30 days ago as start_date and current date as end_date (focus on recent results)
+        * For general search: Use current date as start_date and 30 days from now as end_date
       - NEVER return null for search_date_interval - always provide a valid date range
     schema:
       title: "TABCustomChatAnalyzer"

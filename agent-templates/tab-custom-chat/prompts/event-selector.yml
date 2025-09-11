@@ -11,6 +11,7 @@ prompts:
       RULES:
       - If instruction mentions team names: find events containing those team names
       - If instruction mentions time (yesterday, today, tomorrow): match events by date
+      - For tips: prioritize recent matches (last 30 days) over upcoming matches
       - Return matched events in the events array
       - Put unmatched events in other_events array
       - Set has_found_event to true if any matches found
@@ -21,6 +22,8 @@ prompts:
         - "yesterday" = events from day before current date
         - "today" = events from current date  
         - "tomorrow" = events from day after current date
+        - "recent" = events from last 30 days (prioritize for tips)
+      3. For tips: Always include recent matches even if they don't match exact criteria
 
       OUTPUT:
       - events: Array of matched events with id and title
