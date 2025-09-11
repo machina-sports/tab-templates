@@ -27,4 +27,4 @@ datasets:
     path: "workflows/custom-chat.yml"
 
   - type: "workflow"
-    path: "_playground.yml"
+    path: "_folders.yml"

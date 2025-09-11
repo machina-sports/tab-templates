@@ -1,0 +1,62 @@
+workflow:
+  name: "tab-config-custom-chat-folders"
+  title: "TAB Custom Chat | Setup Folders"
+  description: "Setup Folders"
+  outputs:
+    workflow-status: "'executed'"
+  tasks:
+
+    # documents-structure
+    - type: "document"
+      name: "tab-config-custom-chat-install-documents"
+      description: "Install documents."
+      condition: "$.get('setup-register') is not True or $.get('force-setup') is True"
+      config:
+        action: "update"
+        embed-vector: false
+        force-update: true
+      documents:
+        setup-playground: |
+          [
+            {
+              "title": "Chat Completions",
+              "name": "chat-completions",
+            },
+            {
+              "title": "Chat Moderator",
+              "name": "chat-moderator",
+            },
+            {
+              "title": "TAB Custom Chat",
+              "name": "tab-custom-chat",
+            }
+          ]
+        site-structure: |
+          [
+            {
+              "title": "TAB CO ZA",
+              "url": "https://www.tab.co.za/",
+              "icon": "globe"
+            }
+          ]
+        doc-structure: |
+          [
+            {
+              "title": "Catalogue",
+              "isActive": True,
+              "icon": "folder",
+              "items": [
+                {
+                  "name": "sport-sportsevent",
+                  "title": "Sport Events",
+                  "description": "Sport events synced from the Sportradar API.",
+                  "category": "Catalogue",
+                  "metadata": {
+                    "name": ["sport:SportsEvent"]
+                  },
+                  "sorters": ['_id', -1],
+                  "view": "list"
+                }
+              ]
+            }
+          ]
