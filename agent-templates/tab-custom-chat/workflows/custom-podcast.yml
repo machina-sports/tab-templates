@@ -16,6 +16,9 @@ workflow:
       api_key: "$TEMP_CONTEXT_VARIABLE_SDK_OPENAI_API_KEY"
   inputs:
     messages: "$.get('messages', [])"
+    model_id: "$.get('model_id', 'eleven_turbo_v2')"
+    optimize_streaming_latency: "$.get('optimize_streaming_latency', '0')"
+    output_format: "$.get('output_format', 'mp3_22050_32')"
     voice_id: "$.get('voice_id', '1SM7GgM6IMuvQlz2BwM3')"
   outputs:
     message: "$.get('message')"
@@ -48,8 +51,8 @@ workflow:
         command: get_text_to_speech
         command_attribute:
           text: "$.get('message')"
-          voice_id: "$.get('voice_id')"
           model_id: "$.get('model_id')"
+          voice_id: "$.get('voice_id')"
           optimize_streaming_latency: "$.get('optimize_streaming_latency')"
           output_format: "$.get('output_format')"
       inputs:
