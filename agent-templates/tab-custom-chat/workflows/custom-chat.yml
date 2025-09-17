@@ -1,7 +1,7 @@
 workflow:
-  name: "tab-custom-chat"
-  title: "TAB Custom Chat"
-  description: "Workflow to execute a chat completion."
+  name: tab-custom-chat
+  title: TAB Custom Chat
+  description: Workflow to execute a chat completion.
   context-variables:
     debugger:
       enabled: true

@@ -1,0 +1,72 @@
+workflow:
+  name: tab-generate-speech
+  title: TAB Generate Speech
+  description: Workflow to generate speech.
+  context-variables:
+    debugger:
+      enabled: true
+    elevenlabs:
+      api_key: "$TEMP_CONTEXT_VARIABLE_ELEVENLABS_API_KEY"
+    google-genai:
+      api_key: "$TEMP_CONTEXT_VARIABLE_GOOGLE_GENERATIVE_AI_API_KEY"
+    google-storage:
+      api_key: "$MACHINA_CONTEXT_VARIABLE_GOOGLE_STORAGE_API_KEY"
+      bucket_name: "$MACHINA_CONTEXT_VARIABLE_GOOGLE_STORAGE_BUCKET_NAME"
+    machina-ai:
+      api_key: "$TEMP_CONTEXT_VARIABLE_SDK_OPENAI_API_KEY"
+  inputs:
+    messages: "$.get('messages', [])"
+    voice_id: "$.get('voice_id', '1SM7GgM6IMuvQlz2BwM3')"
+  outputs:
+    message: "$.get('message')"
+    summary: "$.get('summary')"
+    workflow-status: "$.get('message') is not None and 'executed' or 'skipped'"
+  tasks:
+
+    # tab-generate-speech-prompt
+    - type: prompt
+      name: tab-generate-speech-prompt
+      description: Generate Speech.
+      connector:
+        name: google-genai
+        command: invoke_prompt
+        model: gemini-2.5-flash
+      inputs:
+        documents: "$.get('documents')"
+        messages: "$.get('messages')"
+      outputs:
+        message: "$.get('content')"
+        summary: "$.get('summary')"
+
+    # create audio (text to speech)
+    - type: connector
+      name: Get text to speech
+      condition: "$.get('message') is not None"
+      description: Get a text to speech from ElevenLabs
+      connector:
+        name: elevenlabs
+        command: get_text_to_speech
+        command_attribute:
+          text: "$.get('message')"
+          voice_id: "$.get('voice_id')"
+          model_id: "$.get('model_id')"
+          optimize_streaming_latency: "$.get('optimize_streaming_latency')"
+          output_format: "$.get('output_format')"
+      inputs:
+        api_key: "$.get('api_key')"
+      outputs:
+        full_filepath: "$.get('file_path')"
+
+    # store audio
+    - type: connector
+      name: Store audio
+      description: Save the audio to the Google Storage
+      condition: "$.get('message') is not None and $.get('full_filepath') is not None"
+      connector:
+        name: google-storage
+        command: invoke_upload
+      inputs:
+        image_path: "$.get('full_filepath')"
+      outputs:
+        data: "$"
+        workflow-status: "'executed'"

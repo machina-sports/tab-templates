@@ -1,0 +1,21 @@
+prompts:
+
+  # tab-generate-speech-prompt
+  - type: prompt
+    name: tab-generate-speech-prompt
+    title: TAB Custom Chat | Generate Speech Prompt
+    description: This prompt generates speech from content
+    schema:
+      title: GenerateSpeech  
+      description: This schema defines the structure for generating speech
+      type: object
+      properties:
+        content:
+          type: string
+          description: The main content of the speech.
+        file_name:
+          type: string
+          description: The file name for the generated speech.
+        summary:
+          type: string
+          description: A brief summary of the generated speech.

@@ -1,5 +1,5 @@
 setup:
-  title: "TAB Custom Chat"
+  title: TAB Custom Chat
   description: AI-powered chat completion.
   category:
     - special-templates
@@ -14,17 +14,26 @@ setup:
 
 datasets:
   
-  - type: "prompts"
-    path: "prompts/analyzer.yml"
+  - type: agent
+    path: agents/podcast-creator.yml
+
+  - type: prompts
+    path: prompts/analyzer.yml
   
-  - type: "prompts"
-    path: "prompts/event-selector.yml"
+  - type: prompts
+    path: prompts/event-selector.yml
 
-  - type: "prompts"
-    path: "prompts/main-prompt.yml"
+  - type: prompts
+    path: prompts/main-prompt.yml
 
-  - type: "workflow"
-    path: "workflows/custom-chat.yml"
+  - type: prompts
+    path: prompts/speech-prompt.yml
 
-  - type: "workflow"
-    path: "_folders.yml"
+  - type: workflow
+    path: workflows/custom-chat.yml
+
+  - type: workflow
+    path: workflows/custom-podcast.yml
+
+  - type: workflow
+    path: _folders.yml

@@ -1,0 +1,25 @@
+agent:
+  name: tab-podcast-creator
+  title: TAB Podcast Creator
+  description: Create a podcast from an selected event
+  context-agent:
+    message: "$.get('message')"
+  workflows:
+
+    # tab-custom-chat
+    - name: tab-custom-chat
+      description: Use chat completion to generate a match analysis
+      inputs:
+        messages: "[$.get('message')]"
+      outputs:
+        match-review: "$.get('message')"
+
+    # tab-generate-speech
+    - name: tab-generate-speech
+      description: Generate a speech from the match analysis
+      inputs:
+        messages: "[$.get('match-review')]"
+      outputs:
+        message: "$.get('message')"
+        summary: "$.get('summary')"
+        audio_path: "$.get('audio_path')"
